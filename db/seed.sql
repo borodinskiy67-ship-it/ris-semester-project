@@ -30,4 +30,5 @@ SELECT setval(pg_get_serial_sequence('users', 'id'), (SELECT MAX(id) FROM users)
 SELECT setval(pg_get_serial_sequence('equipment', 'id'), (SELECT MAX(id) FROM equipment));
 SELECT setval(pg_get_serial_sequence('tickets', 'id'), (SELECT MAX(id) FROM tickets));
 
--- Учебные учётные данные: receiver / Demo-Receiver-2026!; executor / Demo-Executor-2026!
+-- Учебные учётные данные: receiver / Demo-Receiver-2026!; executor / Demo-Executor-2026!,
+ (4, 'REQ-2026-004', 'Дублирующая заявка на принтер', 'Заявка отменена по запросу пользователя', 3, 'Cancelled', CURRENT_TIMESTAMP - INTERVAL '1 day', 1, NULL);

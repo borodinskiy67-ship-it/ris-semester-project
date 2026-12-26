@@ -27,11 +27,9 @@ public class TicketsController(ITicketService ticketService, ILogger<TicketsCont
     [HttpPost]
     public ActionResult<TicketResponse> CreateTicket([FromBody] CreateTicketRequest request)
     {
-        if (string.IsNullOrWhiteSpace(request.Title) || request.Title.Trim().Length is < 5 or > 80)
-            return BadRequest(new { message = "Тема должна быть от 5 до 80 символов." });
-        if (string.IsNullOrWhiteSpace(request.Description) || request.Description.Trim().Length is < 10 or > 500)
-            return BadRequest(new { message = "Описание должно быть от 10 до 500 символов." });
-        if (request.EquipmentId <= 0 || !ticketService.EquipmentExists(request.EquipmentId))
+        if (!ModelState.IsValid)
+            return ValidationProblem(ModelState);
+        if (!ticketService.EquipmentExists(request.EquipmentId))
             return BadRequest(new { message = "Оборудование с указанным ID не найдено." });
 
         try
