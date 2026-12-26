@@ -17,3 +17,6 @@
 .idea/
 .DS_Store
 Thumbs.db
+
+backend/appsettings.Development.json
+!backend/appsettings.Development.json.example
