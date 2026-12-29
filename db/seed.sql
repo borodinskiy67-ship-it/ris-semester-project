@@ -24,11 +24,11 @@ INSERT INTO tickets
 VALUES
  (1, 'REQ-2026-001', 'Не включается монитор', 'При включении нет изображения на экране', 1, 'New', CURRENT_TIMESTAMP - INTERVAL '3 days', 1, NULL),
  (2, 'REQ-2026-002', 'Не работает проектор', 'Проектор включается, но не выводит изображение', 2, 'InProgress', CURRENT_TIMESTAMP - INTERVAL '2 days', 1, 2),
- (3, 'REQ-2026-003', 'Шумит системный блок', 'Во время работы слышен сильный шум вентилятора', 3, 'Closed', CURRENT_TIMESTAMP - INTERVAL '5 days', 1, 2);
+ (3, 'REQ-2026-003', 'Шумит системный блок', 'Во время работы слышен сильный шум вентилятора', 3, 'Closed', CURRENT_TIMESTAMP - INTERVAL '5 days', 1, 2),
+ (4, 'REQ-2026-004', 'Дублирующая заявка на принтер', 'Заявка отменена по запросу пользователя', 3, 'Cancelled', CURRENT_TIMESTAMP - INTERVAL '1 day', 1, NULL);
 
 SELECT setval(pg_get_serial_sequence('users', 'id'), (SELECT MAX(id) FROM users));
 SELECT setval(pg_get_serial_sequence('equipment', 'id'), (SELECT MAX(id) FROM equipment));
 SELECT setval(pg_get_serial_sequence('tickets', 'id'), (SELECT MAX(id) FROM tickets));
 
--- Учебные учётные данные: receiver / Demo-Receiver-2026!; executor / Demo-Executor-2026!,
- (4, 'REQ-2026-004', 'Дублирующая заявка на принтер', 'Заявка отменена по запросу пользователя', 3, 'Cancelled', CURRENT_TIMESTAMP - INTERVAL '1 day', 1, NULL);
+-- Учебные учётные данные: receiver / Demo-Receiver-2026!; executor / Demo-Executor-2026!
